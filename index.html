@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sadaru Pet Rood</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #ff0055, #ff7b00, #7928ca, #00c6ff, #00f5d4);
+      background-size: 420% 420%;
+      animation: bgMove 10s ease infinite;
+      color: #ffffff;
+      padding: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-x: hidden;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Splash Screen */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #1e1b4b, #090d16 75%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      z-index: 999;
+      transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s ease;
+    }
+
+    .splash-screen.hide {
+      opacity: 0;
+      transform: scale(1.07);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .paw-circle {
+      width: 114px;
+      height: 114px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff0080, #ff8c00, #00f5d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 50px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 36px rgba(0, 245, 212, 0.7), 0 0 70px rgba(255, 0, 128, 0.5);
+      animation: pulsePaw 1.3s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulsePaw {
+      0% { transform: scale(0.95) rotate(-5deg); }
+      100% { transform: scale(1.08) rotate(5deg); }
+    }
+
+    .splash-title {
+      font-size: 35px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      background: linear-gradient(90deg, #ff0080, #ffe600, #00f5d4, #ff0080);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shineText 2.5s linear infinite, popTitle 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes shineText {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    @keyframes popTitle {
+      0% { opacity: 0; transform: translateY(24px) scale(0.85); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .splash-sub {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .enter-btn {
+      margin-top: 22px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Main Container */
+    .app-wrap {
+      width: 100%;
+      max-width: 485px;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 255, 255, 0.34);
+      border-radius: 26px;
+      padding: 18px 16px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+    }
+
+    .replay-btn {
+      float: right;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fde047;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .banner {
+      clear: both;
+      text-align: center;
+      padding: 15px 12px;
+      border-radius: 18px;
+      background: linear-gradient(90deg, #ff0080, #ff8c00, #ffe600, #00f5d4);
+      background-size: 250% 250%;
+      animation: bannerFlow 5s ease infinite;
+      color: #090d16;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 245, 212, 0.25);
+    }
+
+    @keyframes bannerFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .banner-pill {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 900;
+      background: rgba(9, 13, 22, 0.14);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .banner-title {
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .banner-sub {
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .tabs-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 9px 4px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.07);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(90deg, #ff0080, #ff8c00, #00f5d4);
+      color: #090d16;
+      border-color: transparent;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .search-input,
+    .field-input,
+    .field-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: rgba(9, 13, 22, 0.95);
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .search-input:focus,
+    .field-input:focus,
+    .field-select:focus {
+      border-color: #00f5d4;
+    }
+
+    .sec-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fde047;
+      margin: 12px 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 270px;
+      overflow-y: auto;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 15px;
+      padding: 11px 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .card-name {
+      font-weight: 900;
+      color: #00f5d4;
+      font-size: 13.5px;
+    }
+
+    .type-badge {
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(253, 224, 71, 0.18);
+      color: #fde047;
+      white-space: nowrap;
+    }
+
+    .card-note {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .phone-tap {
+      color: #ffffff;
+      font-weight: 900;
+      text-decoration: underline;
+      text-decoration-color: #00f5d4;
+    }
+
+    .call-link {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 5px 11px;
+      border-radius: 9px;
+      background: linear-gradient(90deg, #00f5d4, #00c6ff);
+      color: #090d16;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 900;
+    }
+
+    .del-btn {
+      margin-left: 6px;
+      padding: 5px 8px;
+      border-radius: 9px;
+      border: none;
+      background: rgba(244, 63, 94, 0.28);
+      color: #fecdd3;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 13px;
+      background: linear-gradient(90deg, #ff0080, #ff8c00, #00f5d4);
+      color: #090d16;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .err-text {
+      color: #fecaca;
+      font-size: 12px;
+      min-height: 15px;
+      margin-bottom: 6px;
+    }
+
+    .clear-btn {
+      background: none;
+      border: none;
+      color: #fda4af;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* AI Helper Chat Styles */
+    .ai-header-card {
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.16), rgba(121, 40, 202, 0.22));
+      border: 1px solid rgba(0, 245, 212, 0.4);
+      border-radius: 15px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      color: #e0f2fe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chat-box {
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 10px;
+      height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .msg-bubble {
+      max-width: 86%;
+      padding: 9px 11px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    .msg-ai {
+      align-self: flex-start;
+      background: rgba(0, 245, 212, 0.14);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      color: #f8fafc;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: linear-gradient(90deg, #ff0080, #ff8c00);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .chat-form .field-input {
+      margin-bottom: 0;
+      flex: 1;
+    }
+
+    .send-ai-btn {
+      padding: 0 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #00f5d4, #00c6ff);
+      color: #090d16;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .api-details {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+
+    .api-details summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .footer-credit {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div class="splash-screen" id="splashScreen">
+    <div class="paw-circle">🐾</div>
+    <div class="splash-title">Sadaru Pet Rood</div>
+    <div class="splash-sub">Rescue • Shelters • Pet Adoption • AI Pet Helper</div>
+    <button type="button" class="enter-btn" id="enterAppBtn">Enter Sadaru Pet Rood →</button>
+  </div>
+
+  <div class="app-wrap">
+    <button type="button" class="replay-btn" id="replaySplashBtn">✨ Intro</button>
+
+    <div class="banner">
+      <div class="banner-pill">🐾 STRAY RESCUE & AI PET HUB</div>
+      <h1 class="banner-title">Sadaru Pet Rood</h1>
+      <p class="banner-sub">Shelters • Direct Call • Adoption • Gemini AI Helper</p>
+    </div>
+
+    <div class="tabs-row">
+      <button type="button" class="tab-btn active" id="tabShelters">🏠 Shelters</button>
+      <button type="button" class="tab-btn" id="tabAi">🤖 AI Helper</button>
+      <button type="button" class="tab-btn" id="tabAdopt">🐶 Adoption</button>
+      <button type="button" class="tab-btn" id="tabFound">🐾 Found</button>
+    </div>
+
+    <!-- Tab 1: Shelters & Direct Call -->
+    <div id="sheltersPanel">
+      <input type="text" class="search-input" id="shelterSearch" placeholder="ප්‍රදේශය හෝ shelter නම search කරන්න..." />
+
+      <select class="field-select" id="shelterFilter">
+        <option value="ALL">All Types (Dogs, Cats, Rescue)</option>
+        <option value="Dog & Cat Shelter">Dog & Cat Shelter</option>
+        <option value="Injured / Rescue">Injured / Rescue</option>
+        <option value="Cat Rescue">Cat Rescue</option>
+      </select>
+
+      <div class="sec-title">
+        <span>Rescue & Shelters (<span id="shelterCount">0</span>)</span>
+      </div>
+      <div class="cards-list" id="sheltersList"></div>
+
+      <div class="sec-title">+ Add Pet Care / Shelter (Name & Number)</div>
+      <form id="addShelterForm">
+        <input type="text" class="field-input" id="sName" placeholder="Pet Care / Shelter නම" required />
+        <div class="grid-2">
+          <select class="field-select" id="sType">
+            <option value="Dog & Cat Shelter">Dog & Cat Shelter</option>
+            <option value="Injured / Rescue">Injured / Rescue</option>
+            <option value="Cat Rescue">Cat Rescue</option>
+          </select>
+          <input type="text" class="field-input" id="sArea" placeholder="Area / Town" required />
+        </div>
+        <input type="text" class="field-input" id="sPhone" placeholder="Phone Number (ඔබපු ගමන් call යන number එක)" required />
+        <div class="err-text" id="shelterErr"></div>
+        <button type="submit" class="submit-btn">Save Name & Number</button>
+      </form>
+    </div>
+
+    <!-- Tab 2: Gemini AI Pet Helper -->
+    <div id="aiPanel" class="hidden">
+      <div class="ai-header-card">
+        <strong style="color:#00f5d4;">🤖 Gemini AI Pet Helper</strong><br />
+        පාරේ බල්ලෙක් / පූසෙක් හම්බවුණාම කරන්න ඕන දේ, ළඟම shelter numbers, හෝ adoption ගැන මගෙන් අහන්න!
+      </div>
+
+      <div class="quick-chips">
+        <button type="button" class="chip-btn" data-q="තුවාල වුණු බල්ලෙක් හම්බවුණා මොකද කරන්නේ?">🩹 තුවාල වුණු සතෙක්</button>
+        <button type="button" class="chip-btn" data-q="පානදුර / කළුතර ළඟම shelter number එක මොකක්ද?">📍 පානදුර / කළුතර</button>
+        <button type="button" class="chip-btn" data-q="පූස් පැටවෙක් හෝ බලු පැටවෙක් හම්බවුණා">🍼 පැටවෙක් හම්බවුණා</button>
+        <button type="button" class="chip-btn" data-q="Shelter එකකින් බල්ලෙක් adopt කරන්නේ කොහොමද?">🐶 Adoption උපදෙස්</button>
+      </div>
+
+      <div class="chat-box" id="aiChatBox">
+        <div class="msg-bubble msg-ai">ආයුබෝවන්! මම Sadaru Pet Rood AI Helper 🐾
+පාරේ අනාථ වුණු බල්ලෙක් හෝ පූසෙක් හම්බවුණා නම් විස්තර කියන්න — මම උදව් කරන්නම්!</div>
+      </div>
+
+      <form class="chat-form" id="aiChatForm">
+        <input type="text" class="field-input" id="aiUserInput" placeholder="ප්‍රශ්නය type කරන්න..." required />
+        <button type="submit" class="send-ai-btn">Send</button>
+      </form>
+
+      <details class="api-details">
+        <summary>⚙️ Optional: Live Gemini API Key (Full AI Mode)</summary>
+        <div style="margin-top:8px;">
+          Key එකක් නැතුවත් Smart Pet Helper වැඩ කරනවා. Full Gemini AI ඕන නම් Google AI Studio free key එක දාලා Save කරන්න:
+          <div style="display:flex;gap:6px;margin-top:6px;">
+            <input type="password" class="field-input" id="geminiKeyInput" placeholder="AIza..." style="margin-bottom:0;" />
+            <button type="button" class="send-ai-btn" id="saveKeyBtn" style="padding:8px 12px;">Save</button>
+          </div>
+          <div id="keyStatus" style="margin-top:5px;color:#00f5d4;font-size:11px;"></div>
+        </div>
+      </details>
+    </div>
+
+    <!-- Tab 3: Pet Adoption Inquiries -->
+    <div id="adoptPanel" class="hidden">
+      <form id="adoptForm">
+        <div class="sec-title">+ Add Pet Adoption Inquiry</div>
+        <div class="grid-2">
+          <select class="field-select" id="adoptPet">
+            <option value="Dog (බල්ලෙක්)">Dog (බල්ලෙක්)</option>
+            <option value="Cat (පූසෙක්)">Cat (පූසෙක්)</option>
+            <option value="Puppy">Puppy</option>
+            <option value="Kitten">Kitten</option>
+          </select>
+          <input type="text" class="field-input" id="adoptShelter" placeholder="Shelter / Contact නම" required />
+        </div>
+        <input type="text" class="field-input" id="adoptPhone" placeholder="Shelter Phone Number (call කරන්න)" required />
+        <input type="text" class="field-input" id="adoptPref" placeholder="විස්තරය (වයස, පාට, vaccination / rules)" required />
+        <div class="err-text" id="adoptErr"></div>
+        <button type="submit" class="submit-btn">Save Adoption Note</button>
+      </form>
+
+      <div class="sec-title">
+        <span>Adoption Notes (<span id="adoptCount">0</span>)</span>
+        <button type="button" class="clear-btn" id="clearAdoptBtn">Clear</button>
+      </div>
+      <div class="cards-list" id="adoptList"></div>
+    </div>
+
+    <!-- Tab 4: Found Stray Animal Log -->
+    <div id="foundPanel" class="hidden">
+      <form id="foundForm">
+        <div class="sec-title">Log Found Stray Dog / Cat</div>
+        <div class="grid-2">
+          <select class="field-select" id="animalType">
+            <option value="Stray Dog (බල්ලෙක්)">Stray Dog (බල්ලෙක්)</option>
+            <option value="Stray Cat (පූසෙක්)">Stray Cat (පූසෙක්)</option>
+            <option value="Puppy / Kitten">Puppy / Kitten</option>
+          </select>
+          <select class="field-select" id="animalCond">
+            <option value="Needs Shelter">Needs Shelter</option>
+            <option value="Injured / Needs Vet">Injured / Needs Vet</option>
+            <option value="Safe / Feeding">Safe / Feeding</option>
+          </select>
+        </div>
+        <input type="text" class="field-input" id="foundSpot" placeholder="හම්බවුණු තැන (Location / Landmark)" required />
+        <input type="text" class="field-input" id="foundNote" placeholder="කෙටි විස්තරයක් (පාට, තුවාල, වේලාව...)" required />
+        <div class="err-text" id="foundErr"></div>
+        <button type="submit" class="submit-btn">+ Add Found Animal Record</button>
+      </form>
+
+      <div class="sec-title">
+        <span>Logged Animals (<span id="foundCount">0</span>)</span>
+        <button type="button" class="clear-btn" id="clearFoundBtn">Clear</button>
+      </div>
+      <div class="cards-list" id="foundList"></div>
+    </div>
+
+    <div class="footer-credit">Sadaru Pet Rood • Created by sadaru • Powered by Gemini AI</div>
+  </div>
+
+  <script>
+    const BUILTIN_SHELTERS = [
+      {
+        name: "Animal Wellness Trust",
+        type: "Dog & Cat Shelter",
+        area: "Paragasthota (Kalutara / Panadura Area)",
+        phone: "0717697643",
+        note: "Call කරලා space / adoption විස්තර අහන්න.",
+        builtIn: true
+      },
+      {
+        name: "AWPA (Animal Welfare & Protection Assoc.)",
+        type: "Dog & Cat Shelter",
+        area: "Dehiwala / Colombo",
+        phone: "0773450031",
+        note: "Alt: 077 656 5181 • බල්ලන් සහ පූසන් සඳහා.",
+        builtIn: true
+      },
+      {
+        name: "Baw Baw Animal Welfare",
+        type: "Injured / Rescue",
+        area: "Islandwide / WhatsApp Rescue",
+        phone: "0777792801",
+        note: "තුවාල වුණු හෝ ආබාධිත සතුන් සඳහා.",
+        builtIn: true
+      },
+      {
+        name: "Animal SOS Sri Lanka",
+        type: "Dog & Cat Shelter",
+        area: "Ahangama (Southern Province)",
+        phone: "0718877888",
+        note: "අසරණ හා රෝගී සතුන් රැකබලා ගැනීම.",
+        builtIn: true
+      },
+      {
+        name: "Dog Care Clinic",
+        type: "Dog & Cat Shelter",
+        area: "Mihiripenna / Unawatuna",
+        phone: "0770609288",
+        note: "Stray dog treatment, care & adoption.",
+        builtIn: true
+      },
+      {
+        name: "Embark",
+        type: "Injured / Rescue",
+        area: "Colombo 05",
+        phone: "0773960684",
+        note: "Street dog rescue, treatment & adoption.",
+        builtIn: true
+      },
+      {
+        name: "Cat Protection",
+        type: "Cat Rescue",
+        area: "Ragama",
+        phone: "0712483342",
+        note: "අනාථ පූසන් සහ පූස් පැටවුන් සඳහා.",
+        builtIn: true
+      },
+      {
+        name: "Tikiri Trust Animal Shelter",
+        type: "Dog & Cat Shelter",
+        area: "Sri Lanka",
+        phone: "0777426229",
+        note: "Call කරලා විස්තර දන්වන්න.",
+        builtIn: true
+      },
+      {
+        name: "KACPAW",
+        type: "Dog & Cat Shelter",
+        area: "Kandy",
+        phone: "0776923260",
+        note: "Kandy Association for Community Protection through Animal Welfare.",
+        builtIn: true
+      }
+    ];
+
+    const CUSTOM_SHELTERS_KEY = "sadaru_pet_rood_custom_shelters_v1";
+    const ADOPT_KEY = "sadaru_pet_rood_adopt_v1";
+    const FOUND_KEY = "sadaru_pet_rood_found_v1";
+    const GEMINI_KEY_STORAGE = "sadaru_pet_rood_gemini_key_v1";
+
+    const splashScreen = document.getElementById("splashScreen");
+    const enterAppBtn = document.getElementById("enterAppBtn");
+    const replaySplashBtn = document.getElementById("replaySplashBtn");
+    let splashTimer = null;
+
+    function playSplash() {
+      clearTimeout(splashTimer);
+      splashScreen.classList.remove("hide");
+      splashTimer = setTimeout(() => {
+        splashScreen.classList.add("hide");
+      }, 2200);
+    }
+
+    enterAppBtn.addEventListener("click", () => {
+      clearTimeout(splashTimer);
+      splashScreen.classList.add("hide");
+    });
+
+    replaySplashBtn.addEventListener("click", playSplash);
+
+    const tabShelters = document.getElementById("tabShelters");
+    const tabAi = document.getElementById("tabAi");
+    const tabAdopt = document.getElementById("tabAdopt");
+    const tabFound = document.getElementById("tabFound");
+
+    const sheltersPanel = document.getElementById("sheltersPanel");
+    const aiPanel = document.getElementById("aiPanel");
+    const adoptPanel = document.getElementById("adoptPanel");
+    const foundPanel = document.getElementById("foundPanel");
+
+    function setActiveTab(activeBtn, activePanel) {
+      [tabShelters, tabAi, tabAdopt, tabFound].forEach((b) => b.classList.remove("active"));
+      [sheltersPanel, aiPanel, adoptPanel, foundPanel].forEach((p) => p.classList.add("hidden"));
+      activeBtn.classList.add("active");
+      activePanel.classList.remove("hidden");
+    }
+
+    tabShelters.addEventListener("click", () => setActiveTab(tabShelters, sheltersPanel));
+    tabAi.addEventListener("click", () => setActiveTab(tabAi, aiPanel));
+    tabAdopt.addEventListener("click", () => setActiveTab(tabAdopt, adoptPanel));
+    tabFound.addEventListener("click", () => setActiveTab(tabFound, foundPanel));
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* Shelters & Direct Call */
+    const shelterSearch = document.getElementById("shelterSearch");
+    const shelterFilter = document.getElementById("shelterFilter");
+    const sheltersList = document.getElementById("sheltersList");
+    const shelterCount = document.getElementById("shelterCount");
+    const addShelterForm = document.getElementById("addShelterForm");
+    const sName = document.getElementById("sName");
+    const sType = document.getElementById("sType");
+    const sArea = document.getElementById("sArea");
+    const sPhone = document.getElementById("sPhone");
+    const shelterErr = document.getElementById("shelterErr");
+
+    function getCustomShelters() {
+      const raw = localStorage.getItem(CUSTOM_SHELTERS_KEY);
+      return raw ? JSON.parse(raw) : [];
+    }
+
+    function saveCustomShelters(list) {
+      localStorage.setItem(CUSTOM_SHELTERS_KEY, JSON.stringify(list));
+    }
+
+    function renderShelters() {
+      const custom = getCustomShelters();
+      const all = [...custom, ...BUILTIN_SHELTERS];
+      const q = shelterSearch.value.trim().toLowerCase();
+      const typeVal = shelterFilter.value;
+
+      const filtered = all.filter((item) => {
+        const matchesType = typeVal === "ALL" || item.type === typeVal;
+        const matchesText =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.area.toLowerCase().includes(q) ||
+          item.phone.toLowerCase().includes(q);
+        return matchesType && matchesText;
+      });
+
+      shelterCount.textContent = filtered.length;
+      sheltersList.innerHTML = "";
+
+      if (filtered.length === 0) {
+        sheltersList.innerHTML = '<div class="info-card">ගැළපෙන shelter හෝ contact එකක් හමුවුණේ නැහැ.</div>';
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "info-card";
+        const cleanPhone = item.phone.replace(/[^\d+]/g, "");
+        const customIdx = custom.findIndex(
+          (c) => c.name === item.name && c.phone === item.phone && c.area === item.area
+        );
+
+        const phoneHtml =
+          cleanPhone.length >= 7
+            ? `<a class="phone-tap" href="tel:${escapeHtml(cleanPhone)}">${escapeHtml(item.phone)}</a>`
+            : `<strong>${escapeHtml(item.phone)}</strong>`;
+
+        div.innerHTML = `
+          <div class="card-top">
+            <span class="card-name">${escapeHtml(item.name)}</span>
+            <span class="type-badge">${escapeHtml(item.type)}</span>
+          </div>
+          <div>📍 <strong>${escapeHtml(item.area)}</strong> • 📞 ${phoneHtml}</div>
+          ${item.note ? `<div class="card-note">${escapeHtml(item.note)}</div>` : ""}
+          <div>
+            ${cleanPhone.length >= 7 ? `<a class="call-link" href="tel:${escapeHtml(cleanPhone)}">📞 Call Now</a>` : ""}
+            ${!item.builtIn && customIdx !== -1 ? `<button type="button" class="del-btn" data-del-c="${customIdx}">Delete</button>` : ""}
+          </div>
+        `;
+        sheltersList.appendChild(div);
+      });
+
+      sheltersList.querySelectorAll("[data-del-c]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.delC);
+          const updated = getCustomShelters().filter((_, i) => i !== idx);
+          saveCustomShelters(updated);
+          renderShelters();
+        });
+      });
+    }
+
+    addShelterForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = sName.value.trim();
+      const type = sType.value;
+      const area = sArea.value.trim();
+      const phone = sPhone.value.trim();
+
+      if (name.length < 2 || area.length < 2 || phone.length < 7) {
+        shelterErr.textContent = "නම, area එක සහ වලංගු phone number එකක් ඇතුළත් කරන්න.";
+        return;
+      }
+
+      shelterErr.textContent = "";
+      const list = getCustomShelters();
+      list.unshift({ name, type, area, phone, note: "Saved pet care contact", builtIn: false });
+      saveCustomShelters(list);
+      sName.value = "";
+      sArea.value = "";
+      sPhone.value = "";
+      renderShelters();
+    });
+
+    shelterSearch.addEventListener("input", renderShelters);
+    shelterFilter.addEventListener("change", renderShelters);
+
+    /* AI Pet Helper Logic */
+    const aiChatBox = document.getElementById("aiChatBox");
+    const aiChatForm = document.getElementById("aiChatForm");
+    const aiUserInput = document.getElementById("aiUserInput");
+    const geminiKeyInput = document.getElementById("geminiKeyInput");
+    const saveKeyBtn = document.getElementById("saveKeyBtn");
+    const keyStatus = document.getElementById("keyStatus");
+
+    const savedKey = localStorage.getItem(GEMINI_KEY_STORAGE);
+    if (savedKey) {
+      geminiKeyInput.value = savedKey;
+      keyStatus.textContent = "✅ Live Gemini API Key Saved";
+    }
+
+    saveKeyBtn.addEventListener("click", () => {
+      const k = geminiKeyInput.value.trim();
+      if (!k) {
+        localStorage.removeItem(GEMINI_KEY_STORAGE);
+        keyStatus.textContent = "Smart Built-in Helper Mode Active";
+        return;
+      }
+      localStorage.setItem(GEMINI_KEY_STORAGE, k);
+      keyStatus.textContent = "✅ Live Gemini API Key Saved!";
+    });
+
+    function appendChatMsg(text, sender) {
+      const div = document.createElement("div");
+      div.className = "msg-bubble " + (sender === "user" ? "msg-user" : "msg-ai");
+      div.textContent = text;
+      aiChatBox.appendChild(div);
+      aiChatBox.scrollTop = aiChatBox.scrollHeight;
+      return div;
+    }
+
+    function getBuiltInReply(q) {
+      const text = q.toLowerCase();
+      if (text.includes("තුවාල") || text.includes("injur") || text.includes("ලේ") || text.includes("accident")) {
+        return "🩹 තුවාල වුණු සතෙක් හම්බවුණාම:\n1. පාර මැද ඉන්නවා නම් රෙදි කැබැල්ලක්/පෙට්ටියක් පාවිච්චි කරලා ආරක්ෂිත තැනකට ගන්න.\n2. පිරිසිදු වතුර ටිකක් ළඟින් තියන්න (බලෙන් පොවන්න එපා).\n3. Shelters tab එකෙන් Baw Baw Animal Welfare (077 779 2801) හෝ Embark (077 396 0684) call/WhatsApp කරලා photo එකක් යවන්න.";
+      }
+      if (text.includes("පානදුර") || text.includes("කළුතර") || text.includes("panadura") || text.includes("kalutara")) {
+        return "📍 පානදුර / කළුතර අවට:\n• Animal Wellness Trust (Paragasthota): 071 769 7643\n• AWPA (Dehiwala): 077 345 0031\nShelters tab එකට ගිහින් එක tap එකකින් Call Now ඔබන්න!";
+      }
+      if (text.includes("පැටව") || text.includes("puppy") || text.includes("kitten")) {
+        return "🍼 පැටවෙක් හම්බවුණාම:\n• උණුසුම්ව තියන්න (පෙට්ටියකට පිරිසිදු රෙදි දාලා).\n• එළකිරි දෙන්න එපා (බඩේ අමාරු හැදෙනවා) — ළඟම vet කෙනෙක්ගෙන් puppy/kitten milk ගන්න.\n• පූස් පැටවුන්ට Cat Protection Ragama (071 248 3342) අමතන්න.";
+      }
+      if (text.includes("adopt") || text.includes("භාරගන්න") || text.includes("හදාගන්න")) {
+        return "🐶 Adoption උපදෙස්:\n1. Shelters tab එකේ තියෙන Animal Wellness Trust, AWPA, Embark හෝ Dog Care Clinic එකට call කරලා adoption වලට ඉන්න සතුන් ගැන අහන්න.\n2. Vaccination සහ sterilization ගැන අහලා, Adoption tab එකේ විස්තර save කරගන්න!";
+      }
+      return "🐾 Sadaru Pet Rood Helper:\n• ළඟම shelter numbers බලන්න 'Shelters' tab එකට යන්න.\n• පාරේ හම්බවුණු සතෙක් නම් 'Found' tab එකේ තැන සහ විස්තර save කරන්න.\n• තව විස්තර අහන්න (උදා: පානදුර shelter, තුවාල වුණු සතෙක්, adoption).";
+    }
+
+    async function handleAiQuestion(question) {
+      appendChatMsg(question, "user");
+      const apiKey = localStorage.getItem(GEMINI_KEY_STORAGE);
+
+      if (!apiKey) {
+        setTimeout(() => {
+          appendChatMsg(getBuiltInReply(question), "ai");
+        }, 350);
+        return;
+      }
+
+      const thinkingBubble = appendChatMsg("⏳ හිතමින්...", "ai");
+      try {
+        const res = await fetch(
+          "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
+            encodeURIComponent(apiKey),
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [
+                {
+                  parts: [
+                    {
+                      text:
+                        "You are the friendly AI Pet Helper inside 'Sadaru Pet Rood', a Sri Lankan stray dog and cat rescue web app. Reply helpfully and concisely in Sinhala (or matching the user's language). Known Sri Lanka contacts: Animal Wellness Trust Paragasthota 0717697643, AWPA Dehiwala 0773450031, Baw Baw 0777792801, Animal SOS 0718877888, Dog Care Clinic 0770609288, Embark 0773960684, Cat Protection Ragama 0712483342, Tikiri Trust 0777426229, KACPAW 0776923260.\nUser: " +
+                        question
+                    }
+                  ]
+                }
+              ]
+            })
+          }
+        );
+        const data = await res.json();
+        const reply =
+          data?.candidates?.[0]?.content?.parts?.[0]?.text || getBuiltInReply(question);
+        thinkingBubble.textContent = reply;
+      } catch (err) {
+        thinkingBubble.textContent = getBuiltInReply(question);
+      }
+      aiChatBox.scrollTop = aiChatBox.scrollHeight;
+    }
+
+    aiChatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = aiUserInput.value.trim();
+      if (!q) return;
+      aiUserInput.value = "";
+      handleAiQuestion(q);
+    });
+
+    document.querySelectorAll(".chip-btn").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        handleAiQuestion(chip.dataset.q);
+      });
+    });
+
+    /* Adoption Inquiries */
+    const adoptForm = document.getElementById("adoptForm");
+    const adoptPet = document.getElementById("adoptPet");
+    const adoptShelter = document.getElementById("adoptShelter");
+    const adoptPhone = document.getElementById("adoptPhone");
+    const adoptPref = document.getElementById("adoptPref");
+    const adoptErr = document.getElementById("adoptErr");
+    const adoptList = document.getElementById("adoptList");
+    const adoptCount = document.getElementById("adoptCount");
+    const clearAdoptBtn = document.getElementById("clearAdoptBtn");
+
+    function getAdopt() {
+      const raw = localStorage.getItem(ADOPT_KEY);
+      return raw ? JSON.parse(raw) : [];
+    }
+
+    function saveAdopt(list) {
+      localStorage.setItem(ADOPT_KEY, JSON.stringify(list));
+    }
+
+    function renderAdopt() {
+      const list = getAdopt();
+      adoptCount.textContent = list.length;
+      adoptList.innerHTML = "";
+
+      if (list.length === 0) {
+        adoptList.innerHTML = '<div class="info-card">තාම adoption notes නැහැ. Shelter එකකට call කරලා ගන්න හිතන් ඉන්න සතාගේ විස්තර මෙතන save කරන්න.</div>';
+        return;
+      }
+
+      list.forEach((a, idx) => {
+        const cleanPhone = a.phone.replace(/[^\d+]/g, "");
+        const div = document.createElement("div");
+        div.className = "info-card";
+        div.innerHTML = `
+          <div class="card-top">
+            <span class="card-name">${escapeHtml(a.shelter)}</span>
+            <span class="type-badge">${escapeHtml(a.pet)}</span>
+          </div>
+          <div>${escapeHtml(a.pref)}</div>
+          <div>
+            ${cleanPhone.length >= 7 ? `<a class="call-link" href="tel:${escapeHtml(cleanPhone)}">📞 Call (${escapeHtml(a.phone)})</a>` : ""}
+            <button type="button" class="del-btn" data-del-a="${idx}">Remove</button>
+          </div>
+        `;
+        adoptList.appendChild(div);
+      });
+
+      adoptList.querySelectorAll("[data-del-a]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.delA);
+          const updated = getAdopt().filter((_, idx) => idx !== i);
+          saveAdopt(updated);
+          renderAdopt();
+        });
+      });
+    }
+
+    adoptForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const shelter = adoptShelter.value.trim();
+      const phone = adoptPhone.value.trim();
+      const pref = adoptPref.value.trim();
+
+      if (shelter.length < 2 || phone.length < 7 || pref.length < 2) {
+        adoptErr.textContent = "Shelter නම, phone number එක සහ විස්තරය ඇතුළත් කරන්න.";
+        return;
+      }
+
+      adoptErr.textContent = "";
+      const list = getAdopt();
+      list.unshift({
+        pet: adoptPet.value,
+        shelter,
+        phone,
+        pref
+      });
+      saveAdopt(list);
+      adoptShelter.value = "";
+      adoptPhone.value = "";
+      adoptPref.value = "";
+      renderAdopt();
+    });
+
+    clearAdoptBtn.addEventListener("click", () => {
+      localStorage.removeItem(ADOPT_KEY);
+      renderAdopt();
+    });
+
+    /* Found Stray Animal Log */
+    const foundForm = document.getElementById("foundForm");
+    const animalType = document.getElementById("animalType");
+    const animalCond = document.getElementById("animalCond");
+    const foundSpot = document.getElementById("foundSpot");
+    const foundNote = document.getElementById("foundNote");
+    const foundErr = document.getElementById("foundErr");
+    const foundList = document.getElementById("foundList");
+    const foundCount = document.getElementById("foundCount");
+    const clearFoundBtn = document.getElementById("clearFoundBtn");
+
+    function getFound() {
+      const raw = localStorage.getItem(FOUND_KEY);
+      return raw ? JSON.parse(raw) : [];
+    }
+
+    function saveFound(list) {
+      localStorage.setItem(FOUND_KEY, JSON.stringify(list));
+    }
+
+    function renderFound() {
+      const list = getFound();
+      foundCount.textContent = list.length;
+      foundList.innerHTML = "";
+
+      if (list.length === 0) {
+        foundList.innerHTML = '<div class="info-card">තාම found animal records නැහැ.</div>';
+        return;
+      }
+
+      list.forEach((f, idx) => {
+        const div = document.createElement("div");
+        div.className = "info-card";
+        div.innerHTML = `
+          <div class="card-top">
+            <span class="card-name">${escapeHtml(f.animal)}</span>
+            <span class="type-badge">${escapeHtml(f.cond)}</span>
+          </div>
+          <div>📍 Spot: <strong>${escapeHtml(f.spot)}</strong> (${escapeHtml(f.time)})</div>
+          <div>${escapeHtml(f.note)}</div>
+          <div style="margin-top:6px;">
+            <button type="button" class="del-btn" data-del-f="${idx}">Remove</button>
+          </div>
+        `;
+        foundList.appendChild(div);
+      });
+
+      foundList.querySelectorAll("[data-del-f]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.delF);
+          const updated = getFound().filter((_, idx) => idx !== i);
+          saveFound(updated);
+          renderFound();
+        });
+      });
+    }
+
+    foundForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const spot = foundSpot.value.trim();
+      const note = foundNote.value.trim();
+
+      if (spot.length < 2 || note.length < 2) {
+        foundErr.textContent = "හම්බවුණු තැන සහ කෙටි විස්තරය ඇතුළත් කරන්න.";
+        return;
+      }
+
+      foundErr.textContent = "";
+      const list = getFound();
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      list.unshift({
+        animal: animalType.value,
+        cond: animalCond.value,
+        spot,
+        note,
+        time
+      });
+      saveFound(list);
+      foundSpot.value = "";
+      foundNote.value = "";
+      renderFound();
+    });
+
+    clearFoundBtn.addEventListener("click", () => {
+      localStorage.removeItem(FOUND_KEY);
+      renderFound();
+    });
+
+    playSplash();
+    renderShelters();
+    renderAdopt();
+    renderFound();
+  </script>
+</body>
+</html>
+
+ 
